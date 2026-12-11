@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Join the Beta Team | DigiRune Studios</title>
+<meta name="description" content="Join the DigiRune Studios beta team. Test new apps before they launch and help shape the final release.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://digirunestudios.com/beta/">
+<meta name="theme-color" content="#16130F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DigiRune Studios">
+<meta property="og:title" content="Join the DigiRune Studios Beta Team">
+<meta property="og:description" content="Test new apps before they launch and help shape the final release.">
+<meta property="og:url" content="https://digirunestudios.com/beta/">
+<meta property="og:image" content="https://digirunestudios.com/og-image.png">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/HankenGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Inter-56724408-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* Beta Team page (2026-12-11). Built on site.css; page-only rules below. */
+body::before{display:none}
+.bhero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#2A2219 0%,#16130F 62%);color:var(--dark-ink);text-align:center;padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:112px}
+.bhero::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(227,181,102,.45),transparent)}
+.bhero .bar{display:flex;justify-content:center}
+.bhero .brand{color:var(--dark-ink);font-size:15px}
+.bhero .brand img{width:28px;height:28px}
+.mark{position:relative;width:132px;height:132px;margin:26px auto 18px}
+.mark .ring{position:absolute;inset:-22px;opacity:.28;animation:spin 90s linear infinite;filter:sepia(1) saturate(2.4) hue-rotate(-8deg) brightness(1.15)}
+.mark .med{position:relative;width:132px;height:132px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.55))}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.mark .ring{animation:none}}
+.bhero .eyebrow{color:var(--gold)}
+.bhero h1{color:#fff;font-size:clamp(34px,9vw,60px);max-width:none;margin:10px auto 14px}
+.bhero h1 span{display:block}.bhero h1 .l1{color:#fff}.bhero h1 .l2{color:var(--gold)}
+.bhero .lede{color:var(--dark-mute);margin:0 auto;max-width:34ch;font-size:clamp(17px,4.4vw,20px)}
+.perks{list-style:none;padding:0;margin:26px auto 0;display:grid;gap:10px;width:fit-content;max-width:100%;text-align:left}
+.perks li{display:flex;gap:12px;align-items:center;font-size:16px;color:var(--dark-ink)}
+.perks .tick{background:rgba(227,181,102,.14);color:var(--gold)}
+.join{margin-top:-84px;padding-bottom:56px;position:relative;z-index:2}
+.form.bform{max-width:560px;margin:0 auto;padding:26px 22px 24px;box-shadow:0 40px 80px -46px rgba(22,19,15,.55);gap:20px}
+.bform .fields{display:grid;gap:20px}
+.bform h2{font-size:clamp(26px,6.4vw,32px);text-align:center}
+.bform .intro{text-align:center;color:var(--mute);margin:-12px 0 0;font-size:15.5px}
+.bform label .opt,.bform .q .opt{font-weight:500;color:var(--mute)}
+.bform .q{display:grid;gap:10px;border:0;margin:0;padding:0;min-width:0}
+.bform .q legend{font:600 14px/1.3 var(--inter);padding:0;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;flex:1 1 140px}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;min-height:0}
+.chip span{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:10px 14px;border:1.5px solid rgba(22,19,15,.2);border-radius:12px;background:var(--bg);font:600 16px/1.2 var(--hanken);text-align:center;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.chip span svg{width:20px;height:20px;flex:none}
+.chip span .ck{display:none}
+.chip input:checked + span{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip input:checked + span .ck{display:block;color:var(--gold)}
+.chip input:checked + span .ph{display:none}
+.chip input:focus-visible + span{outline:3px solid var(--brass);outline-offset:2px}
+.chips.small .chip{flex:1 1 46%}
+.chips.small .chip span{min-height:48px;font-size:15px}
+.store{display:none;gap:6px}
+.store.on{display:grid}
+.store small{color:var(--mute);font-size:13.5px;line-height:1.45;font-weight:400}
+.lt{display:block}
+.check{display:flex!important;grid-template-columns:none;align-items:flex-start;gap:12px!important;font-weight:500!important;cursor:pointer}
+.check input{width:24px!important;height:24px;min-height:0!important;flex:none;margin:1px 0 0;accent-color:#16130F}
+.bform .btn{width:100%;justify-content:center;min-height:56px;font-size:17px;margin-top:0;border-radius:12px}
+.bform .btn[disabled]{opacity:.6;cursor:default}
+.bform .msg{text-align:center}
+.bform .done{text-align:center;justify-items:center;padding:8px 0}
+.bform .done .seal{width:84px;height:84px;margin-bottom:4px}
+.bform .done h2{margin:0}
+.bform .done p{margin:0;color:var(--mute);max-width:36ch}
+.bform .done .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.bform .done .acts .btn{width:auto;min-width:230px}
+.btn-line{background:var(--panel);color:var(--ink);border:1px solid var(--line)!important}
+.how{padding-block:8px 64px}
+.how .steps{list-style:none;margin:0 auto;padding:0;display:grid;gap:12px;max-width:560px;counter-reset:s}
+.how .steps li{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.how .steps li::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--brass-soft);color:var(--brass-ink);display:grid;place-items:center;font:700 14px/1 var(--hanken)}
+.how .steps li p{margin:0}
+.how .steps b{display:block;font-family:var(--hanken);font-size:16.5px}
+.how .steps span{color:var(--mute);font-size:15px}
+.mini-foot{background:var(--dark);color:var(--dark-mute);text-align:center;padding:28px 16px calc(28px + env(safe-area-inset-bottom,0px));font-size:13px;display:grid;gap:10px;justify-items:center}
+.mini-foot a{color:var(--dark-ink)}
+.mini-foot nav{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:center}
+.mini-foot nav a{text-decoration:none;padding:10px 0;font-size:14px}
+.mini-foot p{margin:0}
+</style>
+</head>
+<body data-page="beta" data-base="../">
+<a class="skip" href="#join">Skip to the form</a>
+<header class="bhero gut">
+  <div class="bar"><a class="brand" href="../"><img src="../assets/img/medallion-64.webp" alt="" width="28" height="28">DigiRune Studios</a></div>
+  <div class="mark" aria-hidden="true"><img class="ring" src="../assets/rune-ring.svg" alt=""><img class="med" src="../assets/img/medallion-560.webp" alt="" width="132" height="132"></div>
+  <p class="eyebrow">The DigiRune Studios Beta Team</p>
+  <h1><span class="l1">Test Our Apps</span> <span class="l2">Before They Launch</span></h1>
+  <p class="lede">Get early access to new DigiRune Studios apps and help shape every release.</p>
+  <ul class="perks">
+    <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></span>Early access to new apps</li>
+    <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></span>Your feedback goes straight to the studio</li>
+    <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></span>Free to join. Leave at any time.</li>
+  </ul>
+</header>
+
+<main id="main">
+<section class="join gut" id="join"><div class="in">
+  <form class="form bform" id="betaForm" novalidate>
+    <div class="fields">
+      <h2>Join the Beta Team</h2>
+      <p class="intro">Takes about one minute.</p>
+      <label>Your name<input name="name" autocomplete="name" required maxlength="80" enterkeyhint="next"></label>
+      <label>Email<input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="120" enterkeyhint="next"></label>
+
+      <fieldset class="q">
+        <legend>Which phone do you use? <span class="opt">Choose one or both.</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="phones" value="iphone"><span><svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>iPhone</span></label>
+          <label class="chip"><input type="checkbox" name="phones" value="android"><span><svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>Android</span></label>
+        </div>
+      </fieldset>
+
+      <label class="store" data-for="iphone"><span class="lt">Apple&nbsp;ID email <span class="opt">(only if different)</span></span>
+        <input name="appleEmail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120">
+        <small>iPhone tests arrive through Apple's free TestFlight app, sent to the email on your Apple&nbsp;ID.</small></label>
+      <label class="store" data-for="android"><span class="lt">Google Play email <span class="opt">(only if different)</span></span>
+        <input name="googleEmail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120">
+        <small>Android tests arrive through Google Play, using the Google account signed in on your phone.</small></label>
+
+      <fieldset class="q">
+        <legend>What do you play? <span class="opt">(optional)</span></legend>
+        <div class="chips small">
+          <label class="chip"><input type="checkbox" name="plays" value="rpg"><span>Tabletop RPGs</span></label>
+          <label class="chip"><input type="checkbox" name="plays" value="wargames"><span>Wargames</span></label>
+          <label class="chip"><input type="checkbox" name="plays" value="boardgames"><span>Board games</span></label>
+          <label class="chip"><input type="checkbox" name="plays" value="other"><span>Other hobbies</span></label>
+        </div>
+      </fieldset>
+
+      <label><span class="lt">Favorite games <span class="opt">(optional)</span></span><input name="games" maxlength="200" placeholder="The games you play most" enterkeyhint="done"></label>
+
+      <label class="check"><input type="checkbox" name="adult">I am 18 or older.</label>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <button class="btn btn-dark" type="submit">Join the Beta Team</button>
+      <p class="msg" role="status" aria-live="polite"></p>
+      <p class="fine" style="text-align:center">By joining, you agree that DigiRune Studios may email you about beta tests. We use your details only for beta invitations and never sell or share them. To be removed, email <a href="mailto:will@digirunestudios.com">will@digirunestudios.com</a>. <a href="../privacy/">Privacy Policy</a></p>
+    </div>
+    <div class="done" tabindex="-1">
+      <img class="seal" src="../assets/img/medallion-560.webp" alt="" width="84" height="84">
+      <h2 id="doneTitle">Welcome to the Beta Team</h2>
+      <p>You are on the list. When a new app is ready for testing, we will email an invitation with simple steps to install it.</p>
+      <div class="acts"><a class="btn btn-dark" href="../our-apps/">See Our Apps</a><button class="btn btn-line" type="button" id="another">Add Another Person</button></div>
+    </div>
+  </form>
+</div></section>
+
+<section class="how gut"><div class="in">
+  <div class="sec-head"><h2>How Beta Testing Works</h2></div>
+  <ol class="steps">
+    <li><p><b>You receive an invitation</b><span>When an app is ready, we email you a private test link for your phone.</span></p></li>
+    <li><p><b>You install and play</b><span>iPhone tests use Apple's TestFlight app. Android tests install from Google Play.</span></p></li>
+    <li><p><b>You tell us what you think</b><span>Report a problem or share an idea from inside the app. Every note is read.</span></p></li>
+  </ol>
+</div></section>
+</main>
+
+<footer class="mini-foot">
+  <nav aria-label="Footer"><a href="../">Home</a><a href="../our-apps/">Our Apps</a><a href="../about/">About</a><a href="../privacy/">Privacy</a></nav>
+  <p>&copy; <span id="yr">2026</span> McCullough Development, Inc., doing business as DigiRune Studios. Veteran-owned. Beaufort, South Carolina.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://digirune-beta.will-6d6.workers.dev';
+  try { var o = new URLSearchParams(location.search).get('api'); if (o && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) API = o; } catch (e) {}
+  var LIVE = /(^|\.)digirunestudios\.com$/.test(location.hostname) || API !== 'https://digirune-beta.will-6d6.workers.dev';
+  var d = document, f = d.getElementById('betaForm'), msg = f.querySelector('.msg'), btn = f.querySelector('button[type="submit"]');
+  var opened = Date.now();
+  var src = '';
+  try { src = (new URLSearchParams(location.search).get('src') || '').slice(0, 60); } catch (e) {}
+  try { d.getElementById('yr').textContent = String(new Date().getFullYear()); } catch (e) {}
+  var EMAIL = /^[^\s@<>"(),;:\\]+@[^\s@<>"'(),;:\\]+\.[^\s@<>"'(),;:\\]{2,}$/;
+  var ERR = {
+    name: 'Please add your name.', email: 'Please check your email address.', phone: 'Please choose iPhone, Android or both.',
+    'store-email': 'Please check the Apple ID or Google Play email.', adult: 'Please confirm you are 18 or older.',
+    limit: 'Many people have joined from this network in the last hour. Please try again shortly.', busy: 'The list is busy right now. Please try again in a minute.',
+    paused: 'Sign-ups are paused at the moment. Please email will@digirunestudios.com to join.'
+  };
+  function say(t, bad) { msg.textContent = t; msg.classList.toggle('err', !!bad); }
+  function vals(n) { return [].slice.call(f.querySelectorAll('input[name="' + n + '"]:checked')).map(function (i) { return i.value; }); }
+  function v(n) { return String(f.elements[n].value || '').trim(); }
+  function syncStores() {
+    var p = vals('phones');
+    [].forEach.call(f.querySelectorAll('.store'), function (s) { s.classList.toggle('on', p.indexOf(s.getAttribute('data-for')) > -1); });
+  }
+  [].forEach.call(f.querySelectorAll('input[name="phones"]'), function (i) { i.addEventListener('change', function () { syncStores(); if (msg.classList.contains('err')) say('', false); }); });
+  syncStores();
+  f.addEventListener('change', function () { if (msg.classList.contains('err')) say('', false); });
+  f.addEventListener('input', function () { if (msg.classList.contains('err')) say('', false); });
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var phones = vals('phones');
+    if (!v('name')) { say(ERR.name, true); f.elements.name.focus(); return; }
+    if (!EMAIL.test(v('email'))) { say(ERR.email, true); f.elements.email.focus(); return; }
+    if (!phones.length) { say(ERR.phone, true); f.querySelector('input[name="phones"]').focus(); return; }
+    var ae = phones.indexOf('iphone') > -1 ? v('appleEmail') : '', ge = phones.indexOf('android') > -1 ? v('googleEmail') : '';
+    if ((ae && !EMAIL.test(ae)) || (ge && !EMAIL.test(ge))) { say(ERR['store-email'], true); (ae && !EMAIL.test(ae) ? f.elements.appleEmail : f.elements.googleEmail).focus(); return; }
+    if (!f.elements.adult.checked) { say(ERR.adult, true); f.elements.adult.focus(); return; }
+    if (!LIVE) { say('Preview copy: this form sends from the live site only. Nothing was sent.', false); return; }
+    btn.disabled = true; say('Sending...', false);
+    var ctrl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    fetch(API + '/signup', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl ? ctrl.signal : undefined,
+      body: JSON.stringify({ name: v('name'), email: v('email'), phones: phones, appleEmail: ae, googleEmail: ge, plays: vals('plays'),
+        games: v('games'), adult: true, source: src, website: v('website'), ms: Date.now() - opened })
+    }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (j) {
+        if (j && j.ok) {
+          var first = v('name').split(' ')[0];
+          d.getElementById('doneTitle').textContent = j.repeat ? 'You Are Already on the Team, ' + first : 'Welcome to the Beta Team, ' + first;
+          f.classList.add('sent'); say('', false);
+          var done = f.querySelector('.done'); done.focus(); done.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'beta-signup', title: 'Beta Team sign-up', event: true }); } catch (x) {}
+        } else {
+          say(ERR[j && j.error] || 'That did not send. Please check your signal and tap Join again.', true);
+        }
+      })
+      .catch(function () { say('That did not send. Please check your signal and tap Join again.', true); })
+      .then(function () { clearTimeout(timer); btn.disabled = false; });
+  });
+
+  d.getElementById('another').addEventListener('click', function () {
+    f.reset(); syncStores(); f.classList.remove('sent'); opened = Date.now(); say('', false);
+    f.scrollIntoView({ block: 'start', behavior: 'smooth' }); setTimeout(function () { f.elements.name.focus(); }, 350);
+  });
+})();
+</script>
+<script data-goatcounter="https://digirune.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
