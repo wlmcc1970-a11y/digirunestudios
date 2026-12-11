@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beta Team List | DigiRune Studios</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#16130F">
+<link rel="icon" href="../../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+/* Private Beta Team list (2026-12-11). Unlinked, not indexed; the list itself needs the passcode. */
+body::before{display:none}
+[hidden]{display:none!important}
+.top{background:#16130F;color:var(--dark-ink);padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:16px;position:sticky;top:0;z-index:5}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top .brand{color:var(--dark-ink);font-size:15px}
+.top .brand img{width:28px;height:28px}
+.top .tag{font:600 11px/1 var(--inter);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.wrap{max-width:760px;margin:0 auto;padding:20px 0 60px}
+.lock{max-width:420px;margin:48px auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px 22px;display:grid;gap:14px;text-align:center}
+.lock img{width:72px;height:72px;margin:0 auto}
+.lock h1{font-size:28px;max-width:none}
+.lock p{margin:0;color:var(--mute)}
+.lock input{font:18px/1.4 var(--inter);background:var(--bg);border:1px solid rgba(22,19,15,.2);border-radius:12px;padding:12px 14px;min-height:52px;width:100%;text-align:center}
+.btn{justify-content:center;margin-top:0}
+.btn.full{width:100%;min-height:52px;font-size:16px}
+.btn-line{background:var(--panel);color:var(--ink);border:1px solid var(--line)!important}
+.err{color:#A3361F;min-height:1.4em;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.stat b{display:block;font:800 26px/1.1 var(--hanken)}
+.stat span{font-size:12px;color:var(--mute);letter-spacing:.04em}
+.tools{display:grid;gap:10px;margin-bottom:14px}
+.tools input[type=search]{font:16px/1.4 var(--inter);background:var(--panel);border:1px solid rgba(22,19,15,.2);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.filters button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font:600 14px/1 var(--inter);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.acts .btn{min-height:46px;font-size:13.5px;padding:0 8px}
+.list{display:grid;gap:10px}
+.t{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px}
+.t .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.t .nm{font:700 18px/1.25 var(--hanken);margin:0}
+.t .when{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.t .em{font-size:15px;word-break:break-all}
+.t .em a{color:var(--brass-ink)}
+.t .sm{font-size:13.5px;color:var(--mute);margin:0;word-break:break-word}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font:600 12px/1 var(--inter);padding:6px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.pill.ph{background:#16130F;color:#fff;border-color:#16130F}
+.pill.st-new{background:var(--brass-soft);color:var(--brass-ink);border-color:transparent}
+.t .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.t select,.t .note{font:15px/1.3 var(--inter);background:var(--bg);border:1px solid rgba(22,19,15,.2);border-radius:10px;padding:8px 10px;min-height:44px;width:100%}
+.t .rm{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--panel);border-radius:10px;color:#A3361F;font:600 13px/1 var(--inter);padding:0 12px;cursor:pointer}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:#16130F;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;transition:.2s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+dialog{border:0;border-radius:20px;padding:0;width:min(520px,94vw);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(22,19,15,.55)}
+dialog form{display:grid;gap:12px;padding:22px}
+dialog h2{font-size:24px}
+dialog label{display:grid;gap:6px;font:600 14px/1.3 var(--inter)}
+dialog input{font:16px/1.4 var(--inter);background:var(--bg);border:1px solid rgba(22,19,15,.2);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
+dialog .cks{display:flex;gap:16px;flex-wrap:wrap}
+dialog .cks label{display:flex;align-items:center;gap:8px;font-weight:500}
+dialog .cks input{width:22px;height:22px;min-height:0}
+dialog .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;font-size:13px;color:var(--mute)}
+.foot button{background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;cursor:pointer;min-height:44px}
+@media (max-width:420px){.stat b{font-size:22px}.acts .btn{font-size:12.5px}}
+</style>
+</head>
+<body>
+<header class="top gut"><div class="in"><a class="brand" href="../../"><img src="../../assets/img/medallion-64.webp" alt="" width="28" height="28">DigiRune Studios</a><span class="tag">Private List</span></div></header>
+<main class="gut">
+  <section class="lock" id="lock" hidden>
+    <img src="../../assets/img/medallion-560.webp" alt="" width="72" height="72">
+    <h1>Beta Team List</h1>
+    <p>Enter your code. This phone will remember it.</p>
+    <input id="pass" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="current-password" autocapitalize="off" spellcheck="false" aria-label="Code">
+    <button class="btn btn-dark full" id="unlock" type="button">Open the List</button>
+    <p class="err" id="lockErr" role="alert"></p>
+  </section>
+
+  <div class="wrap" id="app" hidden>
+    <div class="stats">
+      <div class="stat"><b id="sAll">0</b><span>Testers</span></div>
+      <div class="stat"><b id="sI">0</b><span>iPhone</span></div>
+      <div class="stat"><b id="sA">0</b><span>Android</span></div>
+      <div class="stat"><b id="sN">0</b><span>New</span></div>
+    </div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Search name, email or games" aria-label="Search">
+      <div class="filters" role="group" aria-label="Show">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="iphone" aria-pressed="false">iPhone</button>
+        <button type="button" data-f="android" aria-pressed="false">Android</button>
+        <button type="button" data-f="new" aria-pressed="false">New</button>
+        <button type="button" data-f="invited" aria-pressed="false">Invited</button>
+        <button type="button" data-f="active" aria-pressed="false">Active</button>
+      </div>
+      <div class="acts">
+        <button class="btn btn-dark" type="button" id="copy">Copy Emails</button>
+        <button class="btn btn-line" type="button" id="csv">Download List</button>
+        <button class="btn btn-line" type="button" id="add">Add a Tester</button>
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="foot"><span id="updated"></span><span><button type="button" id="refresh">Refresh</button> · <button type="button" id="lockBtn">Lock this phone</button></span></div>
+  </div>
+</main>
+
+<dialog id="addDlg"><form method="dialog" id="addForm">
+  <h2>Add a Tester</h2>
+  <label>Name<input name="name" required maxlength="80"></label>
+  <label>Email<input name="email" type="email" inputmode="email" autocapitalize="off" required maxlength="120"></label>
+  <div class="cks"><label><input type="checkbox" name="phones" value="iphone">iPhone</label><label><input type="checkbox" name="phones" value="android">Android</label></div>
+  <label>Apple ID email (if different)<input name="appleEmail" type="email" inputmode="email" autocapitalize="off" maxlength="120"></label>
+  <label>Google Play email (if different)<input name="googleEmail" type="email" inputmode="email" autocapitalize="off" maxlength="120"></label>
+  <label>Games or notes<input name="games" maxlength="200"></label>
+  <p class="err" id="addErr"></p>
+  <div class="two"><button class="btn btn-line" value="cancel" type="submit" formnovalidate>Cancel</button><button class="btn btn-dark" value="save" type="submit" id="addSave">Save</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://digirune-beta.will-6d6.workers.dev';
+  try { var o = new URLSearchParams(location.search).get('api'); if (o && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) API = o; } catch (e) {}
+  var d = document, $ = function (id) { return d.getElementById(id); };
+  var KEYNAME = 'digirune-beta-pass', key = '', all = [], filter = 'all';
+  var PLAYS = { rpg: 'Tabletop RPGs', wargames: 'Wargames', boardgames: 'Board games', other: 'Other hobbies' };
+  var STAT = [['new', 'New'], ['invited', 'Invited'], ['active', 'Active tester'], ['paused', 'Not right now']];
+  try { key = localStorage.getItem(KEYNAME) || ''; } catch (e) {}
+
+  function toast(t) { var el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('on'); }, 2600); }
+  function api(path, body) {
+    return fetch(API + path, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'busy' }; }); });
+  }
+  function showLock(msg) { $('app').hidden = true; $('lock').hidden = false; $('lockErr').textContent = msg || ''; setTimeout(function () { $('pass').focus(); }, 50); }
+  function load(first) {
+    return api('/admin/list').then(function (j) {
+      if (j.ok) {
+        all = j.testers || []; $('lock').hidden = true; $('app').hidden = false; render();
+        $('updated').textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        if (first) try { localStorage.setItem(KEYNAME, key); } catch (e) {}
+        return true;
+      }
+      if (j.error === 'auth') { try { localStorage.removeItem(KEYNAME); } catch (e) {} showLock(first ? 'That code is not right.' : 'Please enter your code.'); }
+      else if (j.error === 'locked') showLock('Too many wrong tries. Please wait an hour and try again.');
+      else showLock('The list could not load. Check your signal and try again.');
+      return false;
+    }).catch(function () { showLock('The list could not load. Check your signal and try again.'); return false; });
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function when(iso) { try { var t = new Date(iso); return t.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) + ', ' + t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
+  function shown() {
+    var q = $('q').value.trim().toLowerCase();
+    return all.filter(function (t) {
+      if (filter === 'iphone' || filter === 'android') { if ((t.phones || []).indexOf(filter) < 0) return false; }
+      else if (filter !== 'all' && t.status !== filter) return false;
+      if (!q) return true;
+      return [t.name, t.email, t.appleEmail, t.googleEmail, t.games, t.note, t.source].join(' ').toLowerCase().indexOf(q) > -1;
+    });
+  }
+  function render() {
+    $('sAll').textContent = all.length;
+    $('sI').textContent = all.filter(function (t) { return (t.phones || []).indexOf('iphone') > -1; }).length;
+    $('sA').textContent = all.filter(function (t) { return (t.phones || []).indexOf('android') > -1; }).length;
+    $('sN').textContent = all.filter(function (t) { return t.status === 'new'; }).length;
+    var list = shown();
+    if (!list.length) { $('list').innerHTML = '<p class="empty">' + (all.length ? 'No testers match.' : 'No testers yet. New sign-ups appear here.') + '</p>'; return; }
+    $('list').innerHTML = list.map(function (t) {
+      var ph = (t.phones || []).map(function (p) { return '<span class="pill ph">' + (p === 'iphone' ? 'iPhone' : 'Android') + '</span>'; }).join('');
+      var pl = (t.plays || []).map(function (p) { return '<span class="pill">' + esc(PLAYS[p] || p) + '</span>'; }).join('');
+      var extra = '';
+      if (t.appleEmail) extra += '<p class="sm">Apple ID: ' + esc(t.appleEmail) + '</p>';
+      if (t.googleEmail) extra += '<p class="sm">Google Play: ' + esc(t.googleEmail) + '</p>';
+      if (t.games) extra += '<p class="sm">Plays: ' + esc(t.games) + '</p>';
+      var meta = (t.via === 'hand' ? 'Added by hand' : 'Signed up') + (t.source && t.via !== 'hand' ? ' via ' + esc(t.source) : '');
+      return '<article class="t" data-id="' + esc(t.id) + '"><div class="hd"><p class="nm">' + esc(t.name) + '</p><span class="when">' + esc(when(t.created)) + '</span></div>' +
+        '<div class="em"><a href="mailto:' + esc(t.email) + '">' + esc(t.email) + '</a></div>' + extra +
+        '<div class="pills">' + ph + pl + (t.status === 'new' ? '<span class="pill st-new">New</span>' : '') + '</div>' +
+        '<p class="sm">' + meta + '</p>' +
+        '<div class="row"><select aria-label="Status">' + STAT.map(function (s) { return '<option value="' + s[0] + '"' + (t.status === s[0] ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select>' +
+        '<button class="rm" type="button">Remove</button></div>' +
+        '<input class="note" placeholder="Private note" maxlength="300" value="' + esc(t.note || '') + '"></article>';
+    }).join('');
+  }
+  function find(el) { var a = el.closest('.t'); var id = a && a.getAttribute('data-id'); return { el: a, t: all.filter(function (x) { return x.id === id; })[0] }; }
+  $('list').addEventListener('change', function (e) {
+    var f = find(e.target); if (!f.t) return;
+    var body = { id: f.t.id };
+    if (e.target.tagName === 'SELECT') body.status = e.target.value; else if (e.target.classList.contains('note')) body.note = e.target.value; else return;
+    api('/admin/update', body).then(function (j) {
+      if (j.ok) { all = all.map(function (x) { return x.id === j.tester.id ? j.tester : x; }); toast('Saved'); if (body.status) render(); }
+      else toast('Not saved. Check your signal and try again.');
+    }).catch(function () { toast('Not saved. Check your signal and try again.'); });
+  });
+  $('list').addEventListener('click', function (e) {
+    if (!e.target.classList.contains('rm')) return;
+    var f = find(e.target); if (!f.t) return;
+    if (!confirm('Remove ' + f.t.name + ' from the beta list? This cannot be undone.')) return;
+    api('/admin/delete', { id: f.t.id }).then(function (j) {
+      if (j.ok) { all = all.filter(function (x) { return x.id !== f.t.id; }); render(); toast('Removed'); } else toast('Not removed. Try again.');
+    });
+  });
+  [].forEach.call(d.querySelectorAll('.filters button'), function (b) {
+    b.addEventListener('click', function () {
+      filter = b.getAttribute('data-f');
+      [].forEach.call(d.querySelectorAll('.filters button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      render();
+    });
+  });
+  $('q').addEventListener('input', render);
+
+  // Emails for a store's tester list: the store email when they gave one, otherwise their main email.
+  function storeEmails(list) {
+    var out = [];
+    list.forEach(function (t) {
+      var ph = t.phones || [];
+      if (filter === 'iphone') out.push(t.appleEmail || t.email);
+      else if (filter === 'android') out.push(t.googleEmail || t.email);
+      else { out.push(t.email); if (ph.indexOf('iphone') > -1 && t.appleEmail) out.push(t.appleEmail); if (ph.indexOf('android') > -1 && t.googleEmail) out.push(t.googleEmail); }
+    });
+    return out.filter(function (x, i) { return x && out.indexOf(x) === i; });
+  }
+  $('copy').addEventListener('click', function () {
+    var em = storeEmails(shown()); if (!em.length) { toast('No emails in this view.'); return; }
+    var text = em.join(', ');
+    var done = function () { toast(em.length + ' email' + (em.length === 1 ? '' : 's') + ' copied' + (filter === 'iphone' ? ' (Apple ID emails)' : filter === 'android' ? ' (Google Play emails)' : '')); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { prompt('Copy these emails:', text); });
+    else prompt('Copy these emails:', text);
+  });
+  $('csv').addEventListener('click', function () {
+    var rows = [['Name', 'Email', 'Phones', 'Apple ID email', 'Google Play email', 'Plays', 'Favorite games', 'Status', 'Note', 'Joined', 'Source']];
+    shown().forEach(function (t) {
+      rows.push([t.name, t.email, (t.phones || []).join(' + '), t.appleEmail, t.googleEmail, (t.plays || []).map(function (p) { return PLAYS[p] || p; }).join('; '),
+        t.games, (STAT.filter(function (s) { return s[0] === t.status; })[0] || ['', t.status])[1], t.note, t.created, t.via === 'hand' ? 'Added by hand' : (t.source || 'Beta page')]);
+    });
+    var csv = rows.map(function (r) { return r.map(function (c) { c = String(c == null ? '' : c); if (/^[=+\-@]/.test(c)) c = "'" + c; return '"' + c.replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+    var a = d.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
+    a.download = 'DigiRune-Beta-Team-' + new Date().toISOString().slice(0, 10) + '.csv'; d.body.appendChild(a); a.click(); a.remove();
+  });
+  $('add').addEventListener('click', function () { $('addForm').reset(); $('addErr').textContent = ''; $('addDlg').showModal(); });
+  $('addForm').addEventListener('submit', function (e) {
+    if (e.submitter && e.submitter.value === 'cancel') return;
+    e.preventDefault();
+    var f = $('addForm'), g = function (n) { return String(f.elements[n].value || '').trim(); };
+    var phones = [].slice.call(f.querySelectorAll('input[name=phones]:checked')).map(function (i) { return i.value; });
+    if (!g('name')) { $('addErr').textContent = 'Please add a name.'; return; }
+    if (!phones.length) { $('addErr').textContent = 'Please tick iPhone, Android or both.'; return; }
+    $('addSave').disabled = true;
+    api('/admin/add', { name: g('name'), email: g('email'), phones: phones, appleEmail: g('appleEmail'), googleEmail: g('googleEmail'), games: g('games') })
+      .then(function (j) {
+        if (j.ok) { $('addDlg').close(); toast(j.repeat ? 'Already on the list. Details updated.' : 'Tester added'); load(); }
+        else $('addErr').textContent = { email: 'Please check the email.', 'store-email': 'Please check the store email.', name: 'Please add a name.', phone: 'Please tick iPhone, Android or both.' }[j.error] || 'Not saved. Try again.';
+      }).catch(function () { $('addErr').textContent = 'Not saved. Check your signal.'; })
+      .then(function () { $('addSave').disabled = false; });
+  });
+  function unlock() { key = $('pass').value.trim(); if (!key) { $('lockErr').textContent = 'Please enter your code.'; return; } $('lockErr').textContent = 'Opening...'; load(true); }
+  $('unlock').addEventListener('click', unlock);
+  $('pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') unlock(); });
+  $('refresh').addEventListener('click', function () { load(); });
+  $('lockBtn').addEventListener('click', function () { try { localStorage.removeItem(KEYNAME); } catch (e) {} key = ''; all = []; $('pass').value = ''; showLock(''); });
+  d.addEventListener('visibilitychange', function () { if (!d.hidden && key && !$('app').hidden) load(); });
+  if (key) load(); else showLock('');
+})();
+</script>
+</body>
+</html>
