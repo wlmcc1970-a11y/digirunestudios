@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shivershield Companion: the Official Companion App for Shivershield</title>
+<meta name="description" content="The official licensed companion app for Shivershield, the fantasy skirmish game by Oakbound Studio. Build your warband, run every clash step by step and walk your path between games. Coming soon to the App Store and Google Play.">
+<meta name="theme-color" content="#464E3F">
+<link rel="canonical" href="https://digirunestudios.com/shivershield/">
+<link rel="icon" href="img/shield-mark.webp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DigiRune Studios">
+<meta property="og:url" content="https://digirunestudios.com/shivershield/">
+<meta property="og:title" content="Shivershield Companion: the official companion app">
+<meta property="og:description" content="Build your warband, run every clash step by step and walk your path between games. Coming soon to the App Store and Google Play.">
+<meta property="og:image" content="https://digirunestudios.com/shivershield/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Shivershield Companion","operatingSystem":"iOS, Android","applicationCategory":"GameApplication","description":"The official licensed companion app for Shivershield, the fantasy skirmish game by Oakbound Studio.","url":"https://digirunestudios.com/shivershield/","author":{"@type":"Organization","name":"DigiRune Studios","url":"https://digirunestudios.com/"}}</script>
+<style>
+@font-face{font-family:"Crimson Pro";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/crimson-pro-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Crimson Pro";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/crimson-pro-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Crimson Pro";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/crimson-pro-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Crimson Pro";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/crimson-pro-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Grenze Gotisch";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/grenze-gotisch-latin-700-normal.woff2) format("woff2")}
+:root{--bg:#F7F5F3;--card:#FFFDF9;--ink:#38221B;--ink2:#5B463D;--line:#E0D6C8;--band:#464E3F;--band-2:#3A4134;--on-band:#EAD5B5;--accent:#D93D2C;--accent-ink:#FFF8F0;--link:#903831;--bronze:#9A6B3F;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1F1E1A;--card:#2A2924;--ink:#F6F5EF;--ink2:#CFC7B8;--line:#45433A;--band:#30312A;--band-2:#262720;--on-band:#EAD5B5;--accent:#D94A38;--accent-ink:#FFF8F0;--link:#E0A08F;--bronze:#C9975F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1F1E1A;--card:#2A2924;--ink:#F6F5EF;--ink2:#CFC7B8;--line:#45433A;--band:#30312A;--band-2:#262720;--on-band:#EAD5B5;--accent:#D94A38;--accent-ink:#FFF8F0;--link:#E0A08F;--bronze:#C9975F;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Crimson Pro",Georgia,"Times New Roman",serif}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h2,h3,.gothic{font-family:"Grenze Gotisch","Pirata One",Georgia,serif;font-weight:700;letter-spacing:.01em;text-wrap:balance;line-height:1.15}
+h2{font-size:clamp(2rem,4.6vw,2.9rem);margin:0 0 .35em;text-align:center}
+h3{font-size:1.65rem;margin:0 0 .3em}
+p{margin:0 0 1em}
+.lead{font-size:1.18rem;color:var(--ink2);max-width:40em;margin:0 auto 1.2em;text-align:center;text-wrap:balance}
+
+/* top bar */
+.bar{background:var(--band);color:var(--on-band);padding-block:calc(env(safe-area-inset-top,0px) + 10px) 10px}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bar img{height:46px;width:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.bar a.shop{color:var(--on-band);text-decoration:none;font-weight:600;border:1.5px solid rgba(234,213,181,.55);border-radius:999px;padding:6px 16px;white-space:nowrap}
+.bar a.shop:hover{background:rgba(234,213,181,.12)}
+
+/* hero */
+.hero{position:relative;background:var(--band-2) url(img/cover-hero.webp) center 30%/cover no-repeat;min-height:min(78vh,720px);display:flex;align-items:flex-end}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,16,.05) 0%,rgba(20,22,16,.15) 45%,rgba(20,22,16,.72) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-block:48px 0}
+.plate{background:var(--bg);border-radius:18px 18px 0 0;max-width:760px;margin:0 auto;padding:28px 28px 30px;text-align:center;box-shadow:0 -10px 40px rgba(0,0,0,.25);border-top:5px solid var(--accent)}
+.plate h1{margin:0 auto 6px;max-width:440px}
+.plate h1 img{width:100%}
+.kicker{font-size:1.25rem;font-weight:600;margin:4px 0 8px;text-wrap:balance}
+.by{color:var(--ink2);margin:0 0 18px}
+.soon{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:var(--band);color:var(--on-band);border-radius:999px;padding:10px 22px;font-weight:600}
+.soon span{opacity:.85;font-weight:400}
+
+/* sections */
+section{padding-block:64px}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+.door{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.alt .door{background:var(--bg)}
+.door img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.door .in{padding:18px 20px 20px}
+.door h3{text-align:center}
+.door ul{margin:0;padding-left:1.1em}
+.door li{margin:0 0 .45em}
+
+/* screenshots */
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 18px;margin-top:26px;-webkit-overflow-scrolling:touch}
+.shots img{flex:0 0 auto;width:min(62vw,250px);border-radius:22px;scroll-snap-align:center;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.hint{text-align:center;color:var(--ink2);font-size:.95rem;margin:0}
+
+/* feature rows */
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.row + .row{margin-top:56px}
+.row.flip .art{order:2}
+.row .art img{margin:0 auto;max-height:420px;width:auto}
+.row h3{font-size:2rem}
+.tick{list-style:none;padding:0;margin:0}
+.tick li{padding-left:1.6em;position:relative;margin:0 0 .55em}
+.tick li::before{content:"";position:absolute;left:0;top:.5em;width:.7em;height:.7em;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+
+/* table promises */
+.promises{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.promise{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-align:center}
+.promise b{display:block;font-size:1.15rem;margin-bottom:4px}
+.promise span{color:var(--ink2)}
+
+/* get the game */
+.get{background:var(--band);color:var(--on-band);text-align:center}
+.get h2{color:var(--on-band)}
+.get p{color:var(--on-band);opacity:.9;max-width:38em;margin:0 auto 22px;text-wrap:balance}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;border-radius:999px;padding:12px 28px;font-size:1.1rem}
+.btn:hover{filter:brightness(1.07)}
+
+/* footer */
+footer{background:var(--band-2);color:var(--on-band);padding-block:34px calc(env(safe-area-inset-bottom,0px) + 34px);font-size:1rem;text-align:center}
+footer a{color:var(--on-band)}
+footer .links{display:flex;gap:10px 24px;justify-content:center;flex-wrap:wrap;margin:0 0 16px}
+footer .legal{opacity:.8;max-width:44em;margin:0 auto 18px;text-wrap:balance}
+footer .made{display:inline-flex;align-items:center;gap:10px;text-decoration:none;opacity:.9}
+footer .made img{width:28px;height:28px}
+footer .made:hover{opacity:1;text-decoration:underline}
+
+@media (max-width:860px){
+  .doors,.promises{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:minmax(0,1fr);gap:22px}
+  .row.flip .art{order:0}
+  .row .art img{max-height:300px}
+  .row h3{text-align:center}
+  section{padding-block:48px}
+}
+@media (max-width:480px){
+  body{font-size:18px}
+  .bar img{height:40px}
+  .bar a.shop{padding:5px 12px;font-size:.95rem}
+  .plate{padding:22px 18px 24px;border-radius:14px 14px 0 0}
+  .hero{min-height:0}
+  .hero .wrap{padding-top:min(56vw,240px)}
+  .soon{border-radius:16px;flex-direction:column;gap:0;padding:10px 18px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <img src="img/shield-mark.webp" width="240" height="373" alt="Shivershield">
+    <a class="shop" href="https://oakbound.co.uk/" target="_blank" rel="noopener">Get the game</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="plate">
+      <h1><img src="img/logo-lockup.webp" width="900" height="690" alt="Shivershield"></h1>
+      <p class="kicker">The official companion app</p>
+      <p class="by">For the fantasy skirmish game by Oakbound Studio</p>
+      <div class="soon">Coming soon <span>to the App Store and Google Play</span></div>
+    </div>
+  </div>
+</div>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>Beside your book, at the table</h2>
+    <p class="lead">Build a warband, set up the table, run every clash step by step, and walk your warband's path between games. A helper at the table, never a replacement for the book.</p>
+    <div class="doors">
+      <article class="door">
+        <img src="img/door-warbands.webp" width="800" height="550" alt="" loading="lazy">
+        <div class="in">
+          <h3>Build your warband</h3>
+          <ul>
+            <li>All 10 folk, from the Hearthfolk to the Merfolk, with every model's profile, equipment and skills.</li>
+            <li>The app checks the rules as you go.</li>
+            <li>Add a photo of your own painted miniature to each model.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="door">
+        <img src="img/door-play.webp" width="800" height="534" alt="" loading="lazy">
+        <div class="in">
+          <h3>Run the clash</h3>
+          <ul>
+            <li>Every turn in the book's order, one step at a time, with a "What is this step?" button.</li>
+            <li>Stamina and Endurance for every model, always in view.</li>
+            <li>Pass the phone for secret picks that stay hidden until everyone reveals.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="door">
+        <img src="img/door-campaign.webp" width="800" height="557" alt="" loading="lazy">
+        <div class="in">
+          <h3>Between clashes</h3>
+          <ul>
+            <li>The Interlude Wizard takes your warband through injuries, path steps and rewards, in order.</li>
+            <li>Follow your warband's path, and see every path in the book.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>A look inside</h2>
+    <div class="shots" tabindex="0" aria-label="Screens from the app">
+      <img src="img/shot-clash.webp" width="645" height="1398" alt="The Clash Table, every clash step by step" loading="lazy">
+      <img src="img/shot-builder.webp" width="645" height="1398" alt="The Warband Builder" loading="lazy">
+      <img src="img/shot-toolbag.webp" width="645" height="1398" alt="The tool bag for game night" loading="lazy">
+      <img src="img/shot-lookup.webp" width="645" height="1398" alt="Look it up, the book's own words" loading="lazy">
+      <img src="img/shot-campaign.webp" width="645" height="1398" alt="The campaign between clashes" loading="lazy">
+    </div>
+    <p class="hint">Swipe to see more</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="row">
+      <div class="art"><img src="img/hero-toolbag.webp" width="1000" height="543" alt="" loading="lazy"></div>
+      <div>
+        <h3>19 tools for game night</h3>
+        <ul class="tick">
+          <li><b>Get ready:</b> Warband Builder, Clash Setup Guide, Objective Draw and Sealed Notes.</li>
+          <li><b>At the table:</b> 11 tools for during a clash, from the Shooting Calculator to Rune Draw.</li>
+          <li><b>After the clash:</b> Interlude Wizard, Paths and Injury Draw.</li>
+          <li><b>By the fire:</b> Fireside Lore, a quick lore quiz for when the miniatures are put away.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="row flip">
+      <div class="art"><img src="img/hero-lookup.webp" width="540" height="701" alt="" loading="lazy"></div>
+      <div>
+        <h3>The book's own words</h3>
+        <p>Search the rules, skills, equipment and conditions, quoted word for word from the book with the page number, so you can check it in your own copy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Made for the table</h2>
+    <div class="promises">
+      <div class="promise"><b>Works offline</b><span>Once installed. No account needed.</span></div>
+      <div class="promise"><b>Optional sign-in</b><span>Google or Apple keeps your warbands on all your devices.</span></div>
+      <div class="promise"><b>One purchase</b><span>No subscription, no ads, no tracking.</span></div>
+      <div class="promise"><b>Larger text</b><span>With one setting.</span></div>
+      <div class="promise"><b>Your language</b><span>Translate the app. Game words stay in English to match your book.</span></div>
+      <div class="promise"><b>Licensed</b><span>Made with Oakbound Studio's own rules and art.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="get">
+  <div class="wrap">
+    <h2>New to Shivershield?</h2>
+    <p>The rulebook, miniatures and starter boxes come from Oakbound Studio.</p>
+    <a class="btn" href="https://oakbound.co.uk/" target="_blank" rel="noopener">Visit Oakbound Studio</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="links"><a href="privacy.html">Privacy</a><a href="delete-account.html">Delete your account</a><a href="https://oakbound.co.uk/" target="_blank" rel="noopener">Oakbound Studio</a></p>
+    <p class="legal">Shivershield and its art, logos and rules text belong to Oakbound Studio and are used under licence.</p>
+    <a class="made" href="https://digirunestudios.com/"><img src="../medallion.png" width="56" height="56" alt="">Made by DigiRune Studios</a>
+  </div>
+</footer>
+
+</body>
+</html>
