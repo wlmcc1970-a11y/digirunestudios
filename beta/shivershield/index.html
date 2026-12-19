@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shivershield Beta Team | DigiRune Studios</title>
+<meta name="description" content="Help test the official Shivershield companion app before it launches. Invitation from Oakbound Studio, app by DigiRune Studios.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://digirunestudios.com/beta/shivershield/">
+<meta name="theme-color" content="#3A4134">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DigiRune Studios">
+<meta property="og:title" content="Join the Shivershield Beta Team">
+<meta property="og:description" content="Help test the official Shivershield companion app before it launches.">
+<meta property="og:url" content="https://digirunestudios.com/beta/shivershield/">
+<meta property="og:image" content="https://digirunestudios.com/shivershield/img/og.jpg">
+<link rel="icon" href="../../shivershield/img/shield-mark.webp">
+<link rel="preload" href="../../shivershield/fonts/grenze-gotisch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../shivershield/fonts/crimson-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Shivershield Beta Team page (2026-12-19): the publisher's own sign-up, kept apart from the main DigiRune list.
+   One deliberate look (Shivershield's forest band and parchment card), so every colour is set explicitly. */
+@font-face{font-family:'Grenze Gotisch';font-weight:700;font-display:swap;src:url(../../shivershield/fonts/grenze-gotisch-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Crimson Pro';font-weight:400;font-display:swap;src:url(../../shivershield/fonts/crimson-pro-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Crimson Pro';font-weight:600;font-display:swap;src:url(../../shivershield/fonts/crimson-pro-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Crimson Pro';font-weight:700;font-display:swap;src:url(../../shivershield/fonts/crimson-pro-latin-700-normal.woff2) format('woff2')}
+:root{--bg:#F7F5F3;--card:#FFFDF9;--ink:#38221B;--ink2:#5B463D;--line:#E0D6C8;--band:#464E3F;--band2:#2E3429;--on-band:#EAD5B5;--accent:#D93D2C;--accent-ink:#FFF8F0;--link:#903831;--gold:#E6C27A;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.5 'Crimson Pro',Georgia,serif;-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--card);padding:8px 12px}
+.hero{position:relative;color:var(--on-band);text-align:center;background:var(--band2) url(../../shivershield/img/cover-hero.webp) center 30%/cover no-repeat;padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:120px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,34,27,.72) 0%,rgba(30,34,27,.82) 55%,rgba(30,34,27,.95) 100%)}
+.hero>*{position:relative}
+.by{display:flex;justify-content:center;align-items:center;gap:10px;font:600 14px/1.2 'Crimson Pro',Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--on-band)}
+.by img{width:26px;height:26px}
+.lockup{width:min(78vw,360px);margin:22px auto 6px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.55))}
+.eyebrow{margin:14px 0 0;font:700 15px/1.2 'Crimson Pro',Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.hero h1{margin:8px auto 10px;max-width:16ch;font:700 clamp(32px,8.4vw,50px)/1.05 'Grenze Gotisch',Georgia,serif;color:#fff;text-wrap:balance}
+.lede{margin:0 auto;max-width:32ch;font-size:clamp(18px,4.6vw,21px);color:var(--on-band);text-wrap:balance}
+.spots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px auto 0}
+.spot{min-width:150px;padding:10px 16px;border:1px solid rgba(230,194,122,.45);border-radius:12px;background:rgba(0,0,0,.25);font:600 16px/1.25 'Crimson Pro',Georgia,serif}
+.spot b{display:block;font:700 26px/1 'Grenze Gotisch',Georgia,serif;color:var(--gold);margin-bottom:2px}
+.spot.full b{color:#F0A08F}
+.join{margin-top:-84px;padding-bottom:48px;position:relative;z-index:2}
+.card{max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 22px 24px;box-shadow:0 40px 80px -46px rgba(30,34,27,.6)}
+.fields{display:grid;gap:20px}
+.card h2{margin:0;text-align:center;font:700 clamp(28px,7vw,36px)/1.1 'Grenze Gotisch',Georgia,serif;color:var(--ink);text-wrap:balance}
+.intro{text-align:center;color:var(--ink2);margin:-12px 0 0}
+label{display:grid;gap:6px;font:600 17px/1.3 'Crimson Pro',Georgia,serif}
+.opt{font-weight:400;color:var(--ink2)}
+input[type=text],input[type=email],input:not([type]){width:100%;min-height:50px;padding:10px 14px;border:1.5px solid rgba(56,34,27,.25);border-radius:12px;background:#fff;color:var(--ink);font:400 18px/1.3 'Crimson Pro',Georgia,serif}
+input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.q{display:grid;gap:10px;border:0;margin:0;padding:0;min-width:0}
+.q legend{font:600 17px/1.3 'Crimson Pro',Georgia,serif;padding:0;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;flex:1 1 140px;display:block}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;padding:8px 14px;border:1.5px solid rgba(56,34,27,.25);border-radius:12px;background:var(--bg);font:700 18px/1.15 'Crimson Pro',Georgia,serif;text-align:center;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.chip span small{font-weight:400;font-size:14px;color:var(--ink2)}
+.chip input:checked+span{background:var(--band);border-color:var(--band);color:#fff}
+.chip input:checked+span small{color:var(--on-band)}
+.chip input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.chip input:disabled+span{opacity:.55;cursor:default;text-decoration:none}
+.store{display:none}.store.on{display:grid}
+.store small{color:var(--ink2);font-weight:400;font-size:15px;line-height:1.4}
+.check{display:flex;align-items:flex-start;gap:12px;font-weight:400;cursor:pointer}
+.check input{width:24px;height:24px;flex:none;margin:2px 0 0;accent-color:#464E3F}
+.hp{position:absolute;left:-9999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:12px 22px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:700 19px/1.1 'Crimson Pro',Georgia,serif;cursor:pointer;text-decoration:none}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn-line{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.msg{margin:0;text-align:center;min-height:1.4em}.msg.err{color:#A3261A;font-weight:600}
+.fine{margin:0;text-align:center;font-size:15px;color:var(--ink2)}
+.done,.closed{display:none;text-align:center;justify-items:center;gap:10px;padding:8px 0}
+.card.sent .fields{display:none}.card.sent .done{display:grid}
+.card.isfull .fields{display:none}.card.isfull .closed{display:grid}
+.done img,.closed img{width:84px;height:auto}
+.done p,.closed p{margin:0;color:var(--ink2);max-width:36ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}.acts .btn{width:auto;min-width:220px}
+.how{padding-block:8px 56px}
+.how h2{text-align:center;font:700 clamp(26px,6.4vw,32px)/1.1 'Grenze Gotisch',Georgia,serif;margin:0 0 16px}
+.steps{list-style:none;margin:0 auto;padding:0;display:grid;gap:12px;max-width:560px;counter-reset:s}
+.steps li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--band);color:var(--on-band);display:grid;place-items:center;font:700 16px/1 'Crimson Pro',Georgia,serif}
+.steps p{margin:0}.steps b{display:block;font-size:19px}.steps span{color:var(--ink2)}
+footer{background:var(--band2);color:var(--on-band);text-align:center;padding:28px 16px calc(28px + env(safe-area-inset-bottom,0px));display:grid;gap:12px;justify-items:center;font-size:15px}
+footer p{margin:0;max-width:52ch}
+footer a{color:var(--on-band)}
+.made{display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none}
+.made img{width:30px;height:30px}
+</style>
+</head>
+<body>
+<a class="skip" href="#join">Skip to the form</a>
+<header class="hero gut">
+  <p class="by"><span>Oakbound Studio</span><span aria-hidden="true">&middot;</span><span>DigiRune Studios</span></p>
+  <img class="lockup" src="../../shivershield/img/logo-lockup.webp" width="900" height="690" alt="Shivershield">
+  <p class="eyebrow">The Shivershield Beta Team</p>
+  <h1>Help Test the Official Companion App</h1>
+  <p class="lede">You have been invited to try the Shivershield companion app before it launches, and to tell us what you think.</p>
+  <div class="spots" id="spots" hidden>
+    <div class="spot" id="sp-iphone"><b>&nbsp;</b><span>iPhone places left</span></div>
+    <div class="spot" id="sp-android"><b>&nbsp;</b><span>Android places left</span></div>
+  </div>
+</header>
+
+<main id="main">
+<section class="join gut" id="join">
+  <form class="card" id="betaForm" novalidate>
+    <div class="fields">
+      <h2>Join the Shivershield Beta</h2>
+      <p class="intro">Takes about one minute. Testing is free.</p>
+      <label>Your name<input name="name" autocomplete="name" required maxlength="80" enterkeyhint="next"></label>
+      <label>Email<input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="120" enterkeyhint="next"></label>
+
+      <fieldset class="q">
+        <legend>Which phone will you test on? <span class="opt">Choose one or both.</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="phones" value="iphone"><span>iPhone<small id="ch-iphone"></small></span></label>
+          <label class="chip"><input type="checkbox" name="phones" value="android"><span>Android<small id="ch-android"></small></span></label>
+        </div>
+      </fieldset>
+
+      <label class="store" data-for="iphone"><span>Apple&nbsp;ID email <span class="opt">(only if different)</span></span>
+        <input name="appleEmail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120">
+        <small>iPhone tests arrive through Apple's free TestFlight app, sent to the email on your Apple&nbsp;ID.</small></label>
+      <label class="store" data-for="android"><span>Google Play email <span class="opt">(only if different)</span></span>
+        <input name="googleEmail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120">
+        <small>Android tests arrive through Google Play, using the Google account signed in on your phone.</small></label>
+
+      <label><span>How do you play Shivershield? <span class="opt">(optional)</span></span><input name="games" maxlength="200" placeholder="For example: my group plays most weeks" enterkeyhint="done"></label>
+
+      <label class="check"><input type="checkbox" name="adult">I am 18 or older.</label>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <button class="btn" type="submit">Join the Shivershield Beta</button>
+      <p class="msg" role="status" aria-live="polite"></p>
+      <p class="fine">By joining, you agree that DigiRune Studios may email you about the Shivershield beta. We use your details only for beta invitations and never sell or share them. To be removed, email <a href="mailto:will@digirunestudios.com">will@digirunestudios.com</a>. <a href="../../privacy/">Privacy Policy</a></p>
+    </div>
+    <div class="done" tabindex="-1">
+      <img src="../../shivershield/img/shield-mark.webp" alt="" width="240" height="373">
+      <h2 id="doneTitle">You're In!</h2>
+      <p id="doneText">You're on the Shivershield beta list. When the test opens, we'll email you a private link with simple steps to install the app.</p>
+      <div class="acts"><button class="btn btn-line" type="button" id="another">Add Another Person</button></div>
+    </div>
+    <div class="closed">
+      <img src="../../shivershield/img/shield-mark.webp" alt="" width="240" height="373">
+      <h2>The Shivershield Beta Is Full</h2>
+      <p>Every place has been taken. Thank you for your interest. The app is coming soon to the App Store and Google Play.</p>
+    </div>
+  </form>
+</section>
+
+<section class="how gut">
+  <h2>How Beta Testing Works</h2>
+  <ol class="steps">
+    <li><p><b>You receive an invitation</b><span>When the test opens, we email you a private link for your phone.</span></p></li>
+    <li><p><b>You install and play</b><span>iPhone tests use Apple's TestFlight app. Android tests install from Google Play. Free either way.</span></p></li>
+    <li><p><b>You tell us what you think</b><span>Report a problem or share an idea from inside the app. Every note is read.</span></p></li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  <p>Shivershield is the game by Oakbound Studio. The official companion app is made by DigiRune Studios with Oakbound Studio's permission.</p>
+  <a class="made" href="../../"><img src="../../medallion.png" width="56" height="56" alt="">Made by DigiRune Studios</a>
+  <p>&copy; <span id="yr">2026</span> McCullough Development, Inc., doing business as DigiRune Studios. Veteran-owned. Beaufort, South Carolina.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var LIST = 'shivershield', CAP = 10;
+  var API = 'https://digirune-beta.will-6d6.workers.dev';
+  try { var o = new URLSearchParams(location.search).get('api'); if (o && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) API = o; } catch (e) {}
+  var LIVE = /(^|\.)digirunestudios\.com$/.test(location.hostname) || API !== 'https://digirune-beta.will-6d6.workers.dev';
+  var d = document, f = d.getElementById('betaForm'), msg = f.querySelector('.msg'), btn = f.querySelector('button[type="submit"]');
+  var opened = Date.now(), left = null, src = '';
+  try { src = (new URLSearchParams(location.search).get('src') || '').slice(0, 60); } catch (e) {}
+  try { d.getElementById('yr').textContent = String(new Date().getFullYear()); } catch (e) {}
+  var EMAIL = /^[^\s@<>"(),;:\\]+@[^\s@<>"'(),;:\\]+\.[^\s@<>"'(),;:\\]{2,}$/;
+  var NAME = { iphone: 'iPhone', android: 'Android' };
+  var ERR = {
+    name: 'Please add your name.', email: 'Please check your email address.', phone: 'Please choose iPhone, Android or both.',
+    'store-email': 'Please check the Apple ID or Google Play email.', adult: 'Please confirm you are 18 or older.',
+    limit: 'Many people have joined from this network in the last hour. Please try again shortly.', busy: 'The list is busy right now. Please try again in a minute.',
+    paused: 'Sign-ups are paused at the moment. Please email will@digirunestudios.com to join.', full: 'Sorry, the places for that phone have just been taken.'
+  };
+  function say(t, bad) { msg.textContent = t; msg.classList.toggle('err', !!bad); }
+  function vals(n) { return [].slice.call(f.querySelectorAll('input[name="' + n + '"]:checked')).map(function (i) { return i.value; }); }
+  function v(n) { return String(f.elements[n].value || '').trim(); }
+  function syncStores() { var p = vals('phones'); [].forEach.call(f.querySelectorAll('.store'), function (s) { s.classList.toggle('on', p.indexOf(s.getAttribute('data-for')) > -1); }); }
+  function showSpots(l) {
+    left = l; d.getElementById('spots').hidden = false;
+    ['iphone', 'android'].forEach(function (ph) {
+      var n = Math.max(0, l[ph] | 0), box = d.getElementById('sp-' + ph), inp = f.querySelector('input[value="' + ph + '"]');
+      box.querySelector('b').textContent = n ? n + ' of ' + CAP : 'Full';
+      box.classList.toggle('full', !n); box.querySelector('span').textContent = n ? NAME[ph] + ' places left' : 'All ' + NAME[ph] + ' places taken';
+      d.getElementById('ch-' + ph).textContent = n ? n + (n === 1 ? ' place left' : ' places left') : 'Full';
+      inp.disabled = !n; if (!n) inp.checked = false;
+    });
+    f.classList.toggle('isfull', !l.iphone && !l.android);
+    syncStores();
+  }
+  function loadSpots() {
+    if (!LIVE) return;
+    fetch(API + '/spots?list=' + LIST, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok && j.left) showSpots(j.left); }).catch(function () {});
+  }
+  [].forEach.call(f.querySelectorAll('input[name="phones"]'), function (i) { i.addEventListener('change', function () { syncStores(); if (msg.classList.contains('err')) say('', false); }); });
+  syncStores(); loadSpots();
+  f.addEventListener('input', function () { if (msg.classList.contains('err')) say('', false); });
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var phones = vals('phones');
+    if (!v('name')) { say(ERR.name, true); f.elements.name.focus(); return; }
+    if (!EMAIL.test(v('email'))) { say(ERR.email, true); f.elements.email.focus(); return; }
+    if (!phones.length) { say(ERR.phone, true); var p0 = f.querySelector('input[name="phones"]:not(:disabled)'); if (p0) p0.focus(); return; }
+    var ae = phones.indexOf('iphone') > -1 ? v('appleEmail') : '', ge = phones.indexOf('android') > -1 ? v('googleEmail') : '';
+    if ((ae && !EMAIL.test(ae)) || (ge && !EMAIL.test(ge))) { say(ERR['store-email'], true); (ae && !EMAIL.test(ae) ? f.elements.appleEmail : f.elements.googleEmail).focus(); return; }
+    if (!f.elements.adult.checked) { say(ERR.adult, true); f.elements.adult.focus(); return; }
+    if (!LIVE) { say('Preview copy: this form sends from the live site only. Nothing was sent.', false); return; }
+    btn.disabled = true; say('Sending...', false);
+    var ctrl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    fetch(API + '/signup', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl ? ctrl.signal : undefined,
+      body: JSON.stringify({ list: LIST, name: v('name'), email: v('email'), phones: phones, appleEmail: ae, googleEmail: ge, plays: [],
+        games: v('games'), adult: true, source: src || 'Shivershield page', website: v('website'), ms: Date.now() - opened })
+    }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (j) {
+        if (j && j.ok) {
+          var first = v('name').split(' ')[0];
+          d.getElementById('doneTitle').textContent = j.repeat ? "You're Already In!" : "You're In!";
+          var t = (j.repeat ? 'Thanks, ' + first + '. You were already on the Shivershield beta list, and your details are updated. ' : 'Thanks, ' + first + ". You're on the Shivershield beta list. ") + "When the test opens, we'll email you a private link with simple steps to install the app.";
+          if (j.full && j.full.length) t = 'Thanks, ' + first + ". You're in for " + j.phones.map(function (p) { return NAME[p]; }).join(' and ') + '. The ' + j.full.map(function (p) { return NAME[p]; }).join(' and ') + ' places were already full. ' + t.slice(t.indexOf('When the test'));
+          d.getElementById('doneText').textContent = t;
+          f.classList.add('sent'); say('', false);
+          var done = f.querySelector('.done'); done.focus(); done.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'beta-signup-shivershield', title: 'Shivershield beta sign-up', event: true }); } catch (x) {}
+          loadSpots();
+        } else {
+          say(ERR[j && j.error] || 'That did not send. Please check your signal and tap Join again.', true);
+          if (j && j.left) showSpots(j.left);
+        }
+      })
+      .catch(function () { say('That did not send. Please check your signal and tap Join again.', true); })
+      .then(function () { clearTimeout(timer); btn.disabled = false; });
+  });
+
+  d.getElementById('another').addEventListener('click', function () {
+    f.reset(); f.classList.remove('sent'); if (left) showSpots(left); syncStores(); opened = Date.now(); say('', false);
+    f.scrollIntoView({ block: 'start', behavior: 'smooth' }); setTimeout(function () { f.elements.name.focus(); }, 350);
+  });
+})();
+</script>
+<script data-goatcounter="https://digirune.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

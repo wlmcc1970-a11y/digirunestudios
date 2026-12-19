@@ -39,6 +39,7 @@ body::before{display:none}
 .filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .filters button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font:600 14px/1 var(--inter);color:var(--ink);cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filters.lists{margin-bottom:14px}.filters.lists button[aria-pressed=true]{background:#464E3F;border-color:#464E3F}
 .acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .acts .btn{min-height:46px;font-size:13.5px;padding:0 8px}
 .list{display:grid;gap:10px}
@@ -87,6 +88,7 @@ dialog .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   </section>
 
   <div class="wrap" id="app" hidden>
+    <div class="filters lists" role="group" aria-label="Which list" id="lists"></div>
     <div class="stats">
       <div class="stat"><b id="sAll">0</b><span>Testers</span></div>
       <div class="stat"><b id="sI">0</b><span>iPhone</span></div>
@@ -133,7 +135,14 @@ dialog .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   var API = 'https://digirune-beta.will-6d6.workers.dev';
   try { var o = new URLSearchParams(location.search).get('api'); if (o && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) API = o; } catch (e) {}
   var d = document, $ = function (id) { return d.getElementById(id); };
-  var KEYNAME = 'digirune-beta-pass', key = '', all = [], filter = 'all';
+  var KEYNAME = 'digirune-beta-pass', key = '', all = [], filter = 'all', view = '', LISTS = {};
+  /* v1.1.0 (2026-12-19): each publisher's beta list is kept apart; this row switches between the DigiRune list and each publisher list */
+  function inView() { return all.filter(function (t) { return (t.list || '') === view; }); }
+  function drawLists() {
+    var keys = [''].concat(Object.keys(LISTS)), box = $('lists');
+    box.hidden = keys.length < 2;
+    box.innerHTML = keys.map(function (k) { var n = all.filter(function (t) { return (t.list || '') === k; }).length; return '<button type="button" data-l="' + esc(k) + '" aria-pressed="' + (k === view) + '">' + esc(k ? LISTS[k].name + ' (publisher)' : 'DigiRune list') + ' \u00b7 ' + n + '</button>'; }).join('');
+  }
   var PLAYS = { rpg: 'Tabletop RPGs', wargames: 'Wargames', boardgames: 'Board games', other: 'Other hobbies' };
   var STAT = [['new', 'New'], ['invited', 'Invited'], ['active', 'Active tester'], ['paused', 'Not right now']];
   try { key = localStorage.getItem(KEYNAME) || ''; } catch (e) {}
@@ -147,7 +156,7 @@ dialog .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   function load(first) {
     return api('/admin/list').then(function (j) {
       if (j.ok) {
-        all = j.testers || []; $('lock').hidden = true; $('app').hidden = false; render();
+        all = j.testers || []; LISTS = j.lists || {}; if (view && !LISTS[view]) view = ''; drawLists(); $('lock').hidden = true; $('app').hidden = false; render();
         $('updated').textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
         if (first) try { localStorage.setItem(KEYNAME, key); } catch (e) {}
         return true;
@@ -162,7 +171,7 @@ dialog .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   function when(iso) { try { var t = new Date(iso); return t.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) + ', ' + t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
   function shown() {
     var q = $('q').value.trim().toLowerCase();
-    return all.filter(function (t) {
+    return inView().filter(function (t) {
       if (filter === 'iphone' || filter === 'android') { if ((t.phones || []).indexOf(filter) < 0) return false; }
       else if (filter !== 'all' && t.status !== filter) return false;
       if (!q) return true;
@@ -170,12 +179,13 @@ dialog .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
     });
   }
   function render() {
-    $('sAll').textContent = all.length;
-    $('sI').textContent = all.filter(function (t) { return (t.phones || []).indexOf('iphone') > -1; }).length;
-    $('sA').textContent = all.filter(function (t) { return (t.phones || []).indexOf('android') > -1; }).length;
-    $('sN').textContent = all.filter(function (t) { return t.status === 'new'; }).length;
+    var vw = inView(), cap = view && LISTS[view] ? LISTS[view].caps : null;
+    $('sAll').textContent = vw.length;
+    $('sI').textContent = vw.filter(function (t) { return (t.phones || []).indexOf('iphone') > -1; }).length + (cap ? '/' + cap.iphone : '');
+    $('sA').textContent = vw.filter(function (t) { return (t.phones || []).indexOf('android') > -1; }).length + (cap ? '/' + cap.android : '');
+    $('sN').textContent = vw.filter(function (t) { return t.status === 'new'; }).length;
     var list = shown();
-    if (!list.length) { $('list').innerHTML = '<p class="empty">' + (all.length ? 'No testers match.' : 'No testers yet. New sign-ups appear here.') + '</p>'; return; }
+    if (!list.length) { $('list').innerHTML = '<p class="empty">' + (vw.length ? 'No testers match.' : 'No testers yet. New sign-ups appear here.') + '</p>'; return; }
     $('list').innerHTML = list.map(function (t) {
       var ph = (t.phones || []).map(function (p) { return '<span class="pill ph">' + (p === 'iphone' ? 'iPhone' : 'Android') + '</span>'; }).join('');
       var pl = (t.plays || []).map(function (p) { return '<span class="pill">' + esc(PLAYS[p] || p) + '</span>'; }).join('');
@@ -193,13 +203,13 @@ dialog .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
         '<input class="note" placeholder="Private note" maxlength="300" value="' + esc(t.note || '') + '"></article>';
     }).join('');
   }
-  function find(el) { var a = el.closest('.t'); var id = a && a.getAttribute('data-id'); return { el: a, t: all.filter(function (x) { return x.id === id; })[0] }; }
+  function find(el) { var a = el.closest('.t'); var id = a && a.getAttribute('data-id'); return { el: a, t: inView().filter(function (x) { return x.id === id; })[0] }; }
   $('list').addEventListener('change', function (e) {
     var f = find(e.target); if (!f.t) return;
-    var body = { id: f.t.id };
+    var body = { id: f.t.id, list: f.t.list || '' };
     if (e.target.tagName === 'SELECT') body.status = e.target.value; else if (e.target.classList.contains('note')) body.note = e.target.value; else return;
     api('/admin/update', body).then(function (j) {
-      if (j.ok) { all = all.map(function (x) { return x.id === j.tester.id ? j.tester : x; }); toast('Saved'); if (body.status) render(); }
+      if (j.ok) { all = all.map(function (x) { return x.id === j.tester.id && (x.list || '') === (j.tester.list || '') ? j.tester : x; }); toast('Saved'); if (body.status) render(); }
       else toast('Not saved. Check your signal and try again.');
     }).catch(function () { toast('Not saved. Check your signal and try again.'); });
   });
@@ -207,14 +217,15 @@ dialog .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
     if (!e.target.classList.contains('rm')) return;
     var f = find(e.target); if (!f.t) return;
     if (!confirm('Remove ' + f.t.name + ' from the beta list? This cannot be undone.')) return;
-    api('/admin/delete', { id: f.t.id }).then(function (j) {
-      if (j.ok) { all = all.filter(function (x) { return x.id !== f.t.id; }); render(); toast('Removed'); } else toast('Not removed. Try again.');
+    api('/admin/delete', { id: f.t.id, list: f.t.list || '' }).then(function (j) {
+      if (j.ok) { all = all.filter(function (x) { return x !== f.t; }); drawLists(); render(); toast('Removed'); } else toast('Not removed. Try again.');
     });
   });
-  [].forEach.call(d.querySelectorAll('.filters button'), function (b) {
+  $('lists').addEventListener('click', function (e) { var b = e.target.closest('button[data-l]'); if (!b) return; view = b.getAttribute('data-l'); drawLists(); render(); });
+  [].forEach.call(d.querySelectorAll('.filters:not(.lists) button'), function (b) {
     b.addEventListener('click', function () {
       filter = b.getAttribute('data-f');
-      [].forEach.call(d.querySelectorAll('.filters button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      [].forEach.call(d.querySelectorAll('.filters:not(.lists) button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       render();
     });
   });
@@ -257,7 +268,7 @@ dialog .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
     if (!g('name')) { $('addErr').textContent = 'Please add a name.'; return; }
     if (!phones.length) { $('addErr').textContent = 'Please tick iPhone, Android or both.'; return; }
     $('addSave').disabled = true;
-    api('/admin/add', { name: g('name'), email: g('email'), phones: phones, appleEmail: g('appleEmail'), googleEmail: g('googleEmail'), games: g('games') })
+    api('/admin/add', { list: view, name: g('name'), email: g('email'), phones: phones, appleEmail: g('appleEmail'), googleEmail: g('googleEmail'), games: g('games') })
       .then(function (j) {
         if (j.ok) { $('addDlg').close(); toast(j.repeat ? 'Already on the list. Details updated.' : 'Tester added'); load(); }
         else $('addErr').textContent = { email: 'Please check the email.', 'store-email': 'Please check the store email.', name: 'Please add a name.', phone: 'Please tick iPhone, Android or both.' }[j.error] || 'Not saved. Try again.';
