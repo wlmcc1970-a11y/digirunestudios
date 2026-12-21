@@ -26,6 +26,8 @@
 - [App Store privacy labels explained](https://digirunestudios.com/for-app-builders/guides/app-store-privacy-label-explained/): how to answer Apple's App Privacy questions, including SDKs and tracking
 - [Google Play Data safety form explained](https://digirunestudios.com/for-app-builders/guides/google-play-data-safety-form-explained/): what counts as collecting and sharing, SDKs, and accurate declarations
 - [Put a web app on Google Play](https://digirunestudios.com/for-app-builders/guides/put-a-web-app-on-google-play/): Trusted Web Activities, Digital Asset Links and the browser-bar trap
+- [Apple guideline 4.2 minimum functionality: why WebView apps get rejected](https://digirunestudios.com/for-app-builders/guides/apple-guideline-4-2-minimum-functionality/): what the rule says, why push notifications may not be enough, and your options after a rejection
+- [Do I need account deletion in my app? App Store and Google Play rules](https://digirunestudios.com/for-app-builders/guides/app-account-deletion-requirement/): who must offer it, the web link Google Play adds, and the edge cases
 
 ## Contact
 
