@@ -23,7 +23,7 @@
 <style>
 /* Beta Team page (2026-12-11). Built on site.css; page-only rules below. */
 body::before{display:none}
-.bhero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#2A2219 0%,#16130F 62%);color:var(--dark-ink);text-align:center;padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:112px}
+.bhero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#2A2219 0%,#16130F 62%);color:var(--dark-ink);text-align:center;padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:104px}
 .bhero::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(227,181,102,.45),transparent)}
 .bhero .bar{display:flex;justify-content:center}
 .bhero .brand{color:var(--dark-ink);font-size:15px}
@@ -34,7 +34,7 @@ body::before{display:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.mark .ring{animation:none}}
 .bhero .eyebrow{color:var(--gold)}
-.bhero h1{color:#fff;font-size:clamp(34px,9vw,60px);max-width:none;margin:10px auto 14px}
+.bhero h1{color:#fff;font-size:clamp(30px,8.2vw,60px);max-width:none;margin:16px auto 10px}
 .bhero h1 span{display:block}.bhero h1 .l1{color:#fff}.bhero h1 .l2{color:var(--gold)}
 .bhero .lede{color:var(--dark-mute);margin:0 auto;max-width:34ch;font-size:clamp(17px,4.4vw,20px)}
 .perks{list-style:none;padding:0;margin:26px auto 0;display:grid;gap:10px;width:fit-content;max-width:100%;text-align:left}
@@ -60,8 +60,8 @@ body::before{display:none}
 .chip input:focus-visible + span{outline:3px solid var(--brass);outline-offset:2px}
 .chips.small .chip{flex:1 1 46%}
 .chips.small .chip span{min-height:48px;font-size:15px}
-.store{display:none;gap:6px}
-.store.on{display:grid}
+.form.bform label.store{display:none;gap:6px}
+.form.bform label.store.on{display:grid}
 .store small{color:var(--mute);font-size:13.5px;line-height:1.45;font-weight:400}
 .lt{display:block}
 .check{display:flex!important;grid-template-columns:none;align-items:flex-start;gap:12px!important;font-weight:500!important;cursor:pointer}
@@ -69,6 +69,7 @@ body::before{display:none}
 .bform .btn{width:100%;justify-content:center;min-height:56px;font-size:17px;margin-top:0;border-radius:12px}
 .bform .btn[disabled]{opacity:.6;cursor:default}
 .bform .msg{text-align:center}
+.bform .msg:empty{display:none}
 .bform .done{text-align:center;justify-items:center;padding:8px 0}
 .bform .done .seal{width:84px;height:84px;margin-bottom:4px}
 .bform .done h2{margin:0}
@@ -94,15 +95,8 @@ body::before{display:none}
 <a class="skip" href="#join">Skip to the form</a>
 <header class="bhero gut">
   <div class="bar"><a class="brand" href="../"><img src="../assets/img/medallion-64.webp" alt="" width="28" height="28">DigiRune Studios</a></div>
-  <div class="mark" aria-hidden="true"><img class="ring" src="../assets/rune-ring.svg" alt=""><img class="med" src="../assets/img/medallion-560.webp" alt="" width="132" height="132"></div>
-  <p class="eyebrow">The DigiRune Studios Beta Team</p>
   <h1><span class="l1">Test Our Apps</span> <span class="l2">Before They Launch</span></h1>
-  <p class="lede">Get early access to new DigiRune Studios apps and help shape every release.</p>
-  <ul class="perks">
-    <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></span>Early access to new apps</li>
-    <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></span>Your feedback goes straight to the studio</li>
-    <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></span>Free to join. Leave at any time.</li>
-  </ul>
+  <p class="lede">Free early access to our tabletop apps on iPhone and Android. You play, you tell us what you think.</p>
 </header>
 
 <main id="main">
@@ -110,12 +104,12 @@ body::before{display:none}
   <form class="form bform" id="betaForm" novalidate>
     <div class="fields">
       <h2>Join the Beta Team</h2>
-      <p class="intro">Takes about one minute.</p>
+      <p class="intro">Three quick answers. Free, and you can leave at any time.</p>
       <label>Your name<input name="name" autocomplete="name" required maxlength="80" enterkeyhint="next"></label>
       <label>Email<input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="120" enterkeyhint="next"></label>
 
       <fieldset class="q">
-        <legend>Which phone do you use? <span class="opt">Choose one or both.</span></legend>
+        <legend>Which phone do you use? <span class="opt">Pick one or both.</span></legend>
         <div class="chips">
           <label class="chip"><input type="checkbox" name="phones" value="iphone"><span><svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>iPhone</span></label>
           <label class="chip"><input type="checkbox" name="phones" value="android"><span><svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>Android</span></label>
@@ -138,8 +132,6 @@ body::before{display:none}
           <label class="chip"><input type="checkbox" name="plays" value="other"><span>Other hobbies</span></label>
         </div>
       </fieldset>
-
-      <label><span class="lt">Favorite games <span class="opt">(optional)</span></span><input name="games" maxlength="200" placeholder="The games you play most" enterkeyhint="done"></label>
 
       <label class="check"><input type="checkbox" name="adult">I am 18 or older.</label>
       <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -181,7 +173,10 @@ body::before{display:none}
   var d = document, f = d.getElementById('betaForm'), msg = f.querySelector('.msg'), btn = f.querySelector('button[type="submit"]');
   var opened = Date.now();
   var src = '';
-  try { src = (new URLSearchParams(location.search).get('src') || '').slice(0, 60); } catch (e) {}
+  try { var q = new URLSearchParams(location.search); src = (q.get('src') || [q.get('utm_source'), q.get('utm_campaign')].filter(Boolean).join(' / ')).slice(0, 60); } catch (e) {}
+  function tick(p, t) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: p, title: t, event: true }); } catch (x) {} }
+  var started = false;
+  f.addEventListener('focusin', function () { if (!started) { started = true; tick('beta-form-start', 'Beta Team form started'); } });
   try { d.getElementById('yr').textContent = String(new Date().getFullYear()); } catch (e) {}
   var EMAIL = /^[^\s@<>"(),;:\\]+@[^\s@<>"'(),;:\\]+\.[^\s@<>"'(),;:\\]{2,}$/;
   var ERR = {
@@ -217,7 +212,7 @@ body::before{display:none}
     fetch(API + '/signup', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl ? ctrl.signal : undefined,
       body: JSON.stringify({ name: v('name'), email: v('email'), phones: phones, appleEmail: ae, googleEmail: ge, plays: vals('plays'),
-        games: v('games'), adult: true, source: src, website: v('website'), ms: Date.now() - opened })
+        games: '', adult: true, source: src, website: v('website'), ms: Date.now() - opened })
     }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
       .then(function (j) {
         if (j && j.ok) {
